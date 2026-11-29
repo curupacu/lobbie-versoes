@@ -1,11 +1,11 @@
 {
-  "version": "0.5.0",
-  "notes": "Perfil público com link, importar horas antigas (Hydra, shadPS4, Azahar), avisos por cima do jogo e capas sem chave.",
-  "pub_date": "2026-11-29T01:09:07.887Z",
+  "version": "0.6.0",
+  "notes": "Modo invisível, esconder jogo, bloquear, nível/pontos/vitrine e retrospectiva.",
+  "pub_date": "2026-11-29T01:27:11.169Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTMDkzUnh3U2VlMnk3c0NYM3V0eXZ4aUNaUmlBU1BMSkltcFF5aTExSXF5ejhvN3llMWtsQkcxcnNvTkI1WkFxbFhlN3R3UHNqaXZEL3dxMHNkZ2tlZG85cjJseGNYVGdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTE0NTQ2CWZpbGU6TG9iYmllXzAuNS4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjUuMApCSVlFSG9hbURJODBRSEwyR2VBakIxdWl0ZFRHVGk3Z1JZVy95T2dkWHpLMVUwZ2tjb3ZmOGcwTFd4c3hMc1FNQkRYekdJTVNLZ0xpa3VBS3JpeW9CQT09Cg==",
-      "url": "https://github.com/curupacu/lobbie-versoes/raw/main/Lobbie_0.5.0_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTMDkzUnh3U2VlMjhkNXR1SzFBUHhZaFI2aGtqOUhScXAzalNCU25YMWJLeWQ3MHhQUUZmd0kwNmJjSzNBeTUreU5yM0ZEN0xKTi9EZWUwS0FzMngxeFFUV2lOT2RuNkFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTE1NjI5CWZpbGU6TG9iYmllXzAuNi4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjYuMAplcDIxd3ZOTElrbm51d1l3MlpWc1E0Um9YZHBzME1tamt1MkRiMDliNEZqMzBxQWZSTTNLMU1VSThlL3A0RzJkR003M2svUVJvRHk0QXhFaUcrT0ZBZz09Cg==",
+      "url": "https://github.com/curupacu/lobbie-versoes/raw/main/Lobbie_0.6.0_x64-setup.exe"
     }
   }
 }
