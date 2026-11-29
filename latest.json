@@ -1,11 +1,11 @@
 {
-  "version": "0.4.0",
-  "notes": "Conquistas do Lobbie (por jogo e da conta, com aviso e feed), Procurar jogos no PC (Epic, GOG, pastas e ROMs) e RetroAchievements.",
-  "pub_date": "2026-11-27T06:00:04.993Z",
+  "version": "0.4.1",
+  "notes": "Capas automáticas para todo mundo, sem precisar de chave; RetroAchievements só com o nome de usuário.",
+  "pub_date": "2026-11-29T00:45:21.434Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTMDkzUnh3U2VlMjN4SGFuTmtBWGczOGp5Q3AyTG9LUFZBUFBNaUtad0ZhMzBVRVoyd1VHeW1sUURuUGo3QjdHUGQySWUvOHIvbDQ0MDJ6VVpTR0tjNEZDWHRvdUJwVUF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzU5MjAzCWZpbGU6TG9iYmllXzAuNC4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjQuMApuSmV0dldjbkNHSHBGVzIwRTFEc2Fya3MyN0d1OXQyQ08xVHlWUEd6VU9NRFJMZ3RubHZxbGtROHBrQnltaEF4V2R3NlBIQ0dxOWJacmJrd2M2b0dDQT09Cg==",
-      "url": "https://github.com/curupacu/lobbie-versoes/raw/main/Lobbie_0.4.0_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTMDkzUnh3U2VlMndBUk1xUEpQMzJsbjhEU3MxRVArd1JTTUVJWUJ1ZlhRclNkZjhDSHlVbWFCb1FwN0dOSm0rSmZpckRoNmROd3pZUTlrc282MU0ycDMwWkdNNWV1ZUFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTEzMTE5CWZpbGU6TG9iYmllXzAuNC4xX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjQuMQpyQmNvbzkxWStncGZVSG1PWlBIMVZQQTllMkVsVGxwYjBLM1I2R3BMdklZZjdxYzhlbzhHVkt0R1l4NE85RWlaUHlURlhUNlluTDRteXVVWjBPbHBCUT09Cg==",
+      "url": "https://github.com/curupacu/lobbie-versoes/raw/main/Lobbie_0.4.1_x64-setup.exe"
     }
   }
 }
