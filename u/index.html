@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfil no Lobbie</title>
+<meta name="description" content="Biblioteca, horas e o que está jogando agora, no Lobbie.">
+<meta property="og:title" content="Perfil no Lobbie">
+<meta property="og:description" content="Veja a biblioteca de jogos, as horas e o que está jogando agora.">
+<meta property="og:type" content="profile">
+<meta property="og:image" content="../icone.png">
+<meta name="theme-color" content="#0b1519">
+<link rel="icon" href="../icone.png">
+<style>
+  :root { --fundo: #0b1519; --painel: #13252c; --linha: #21404a; --texto: #e3edef; --suave: #93abb2; --ciano: #4fd1c5; --verde: #7dffb0; --ambar: #ffb34a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(circle at 70% 0%, #15394a, var(--fundo) 60%) fixed; color: var(--texto); font: 15px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; min-height: 100vh; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 16px 60px; }
+  header.topo { display: flex; align-items: center; gap: 8px; margin-bottom: 28px; color: var(--ambar); font-weight: 800; letter-spacing: .02em; }
+  header.topo img { width: 26px; height: 26px; }
+  .perfil { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  .avatar { width: 104px; height: 104px; border-radius: 10px; display: grid; place-items: center; font-size: 46px; font-weight: 800; color: #fff; flex-shrink: 0; }
+  h1 { margin: 0; font-size: 30px; line-height: 1.15; }
+  .apelido { color: var(--suave); }
+  .status { margin-top: 6px; font-size: 15px; }
+  .numeros { display: flex; gap: 22px; margin: 26px 0; flex-wrap: wrap; }
+  .numeros div { background: var(--painel); border: 1px solid var(--linha); border-radius: 8px; padding: 10px 16px; }
+  .numeros b { display: block; font-size: 22px; }
+  .numeros span { color: var(--suave); font-size: 13px; }
+  h2 { font-size: 17px; margin: 0 0 14px; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 16px 12px; }
+  .capa { position: relative; aspect-ratio: 2 / 3; border-radius: 6px; overflow: hidden; background-size: cover; background-position: center; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+  .capa .nome { position: absolute; left: 8px; right: 8px; bottom: 30px; font-weight: 800; font-size: 14px; line-height: 1.15; text-transform: uppercase; overflow-wrap: anywhere; text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+  .capa.com-arte .nome { display: none; }
+  .capa .horas { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); background: rgba(5,12,14,.85); border-radius: 4px; padding: 1px 8px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .capa .plat { position: absolute; top: 0; left: 0; right: 0; padding: 2px 6px; font-size: 10px; font-weight: 800; letter-spacing: .1em; background: rgba(0,0,0,.55); }
+  .capa.vivo { box-shadow: 0 0 0 2px var(--verde), 0 0 20px rgba(125,255,176,.4); }
+  .vazio, .erro { color: var(--suave); text-align: center; padding: 60px 0; }
+  footer { margin-top: 40px; text-align: center; color: var(--suave); font-size: 13px; }
+  footer a { color: var(--ciano); }
+  @media (max-width: 520px) { h1 { font-size: 24px; } .avatar { width: 76px; height: 76px; font-size: 34px; } .grade { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); } }
+</style>
+</head>
+<body>
+<main>
+  <header class="topo"><img src="../icone.png" alt=""> Lobbie</header>
+  <div id="conteudo"><p class="vazio">Carregando…</p></div>
+  <footer>Lobbie: sua biblioteca de jogos fora da Steam. <a href="../">Baixar</a></footer>
+</main>
+<script>
+const URL_SB = 'https://skglsprogqhjjbkdbhqh.supabase.co';
+const CHAVE = 'sb_publishable_DjurMuRm8J1ujCU_RL8U5w_uYXr6ruo';
+const H = { apikey: CHAVE };
+const el = document.getElementById('conteudo');
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const hue = (s) => { let h = 7; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 360; return h; };
+const fundo = (s) => { const h = hue(s); return `linear-gradient(165deg, hsl(${h} 60% 42%), hsl(${(h + 40) % 360} 55% 16%))`; };
+const fmtH = (h) => (h < 1 ? `${Math.round(h * 60)} min` : `${h.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} h`);
+const quando = (iso) => { const m = (Date.now() - new Date(iso)) / 60000; if (m < 60) return 'agora há pouco'; if (m < 1440) return `há ${Math.round(m / 60)} h`; return `há ${Math.round(m / 1440)} dias`; };
+
+async function rest(caminho) {
+  const r = await fetch(`${URL_SB}/rest/v1/${caminho}`, { headers: H });
+  if (!r.ok) throw new Error('falha ao carregar');
+  return r.json();
+}
+
+/** Capa do SteamGridDB pelo servidor do Lobbie (que guarda as buscas). */
+async function capa(nome) {
+  try {
+    const api = `${URL_SB}/functions/v1/lobbie-api/sgdb`;
+    const b = await (await fetch(`${api}/search/autocomplete/${encodeURIComponent(nome)}`, { headers: H })).json();
+    const id = b?.data?.[0]?.id;
+    if (!id) return null;
+    const g = await (await fetch(`${api}/grids/game/${id}?dimensions=600x900`, { headers: H })).json();
+    return g?.data?.[0]?.thumb || g?.data?.[0]?.url || null;
+  } catch { return null; }
+}
+
+async function iniciar() {
+  const apelido = (location.search.slice(1) || location.hash.slice(1)).toLowerCase().replace(/[^a-z0-9_]/g, '');
+  if (!apelido) { el.innerHTML = '<p class="erro">Link incompleto: falta o apelido.</p>'; return; }
+  const [perfil] = await rest(`perfis?apelido=eq.${apelido}&select=id,apelido,nome`);
+  if (!perfil) { el.innerHTML = `<p class="erro">@${esc(apelido)} não existe ou não deixou o perfil público.</p>`; return; }
+  document.title = `${perfil.nome} no Lobbie`;
+  const [pres, bib] = await Promise.all([
+    rest(`presenca?usuario=eq.${perfil.id}&select=*`),
+    rest(`biblioteca?usuario=eq.${perfil.id}&select=jogo_id,nome,plataforma,horas,sessoes,ultima&order=horas.desc`),
+  ]);
+  const p = pres[0];
+  const online = p && Date.now() - new Date(p.visto_em) < 150000;
+  const status = online && p.jogo ? `<span style="color:var(--verde)">Jogando ${esc(p.jogo)}${p.plataforma ? ' · ' + esc(p.plataforma) : ''}</span>`
+    : online ? '<span style="color:var(--ciano)">On-line</span>'
+    : `<span style="color:var(--suave)">${p ? 'Visto ' + quando(p.visto_em) : 'Off-line'}</span>`;
+  const total = bib.reduce((a, j) => a + Number(j.horas), 0);
+  const plats = new Set(bib.map((j) => j.plataforma || 'PC')).size;
+  el.innerHTML = `
+    <section class="perfil">
+      <div class="avatar" style="background:${fundo(perfil.nome)}">${esc(perfil.nome.charAt(0).toUpperCase())}</div>
+      <div><h1>${esc(perfil.nome)}</h1><div class="apelido">@${esc(perfil.apelido)}</div><div class="status">${status}</div></div>
+    </section>
+    <section class="numeros">
+      <div><b>${bib.length}</b><span>jogos e programas</span></div>
+      <div><b>${fmtH(total)}</b><span>no total</span></div>
+      <div><b>${plats}</b><span>${plats === 1 ? 'plataforma' : 'plataformas'}</span></div>
+    </section>
+    <section><h2>Biblioteca</h2>
+      ${bib.length ? `<div class="grade">${bib.map((j, i) => `
+        <div class="capa${online && p.jogo === j.nome ? ' vivo' : ''}" id="c${i}" style="background-image:${fundo(j.nome)}" title="${esc(j.nome)}">
+          ${j.plataforma ? `<span class="plat">${esc(j.plataforma)}</span>` : ''}
+          <span class="nome">${esc(j.nome)}</span><span class="horas">${fmtH(Number(j.horas))}</span>
+        </div>`).join('')}</div>` : '<p class="vazio">Biblioteca vazia por enquanto.</p>'}
+    </section>`;
+  // Capas de verdade para os 24 mais jogados, aos poucos.
+  for (const [i, j] of bib.slice(0, 24).entries()) {
+    capa(j.nome).then((url) => {
+      if (!url) return;
+      const c = document.getElementById(`c${i}`);
+      c.style.backgroundImage = `url("${url}")`;
+      c.classList.add('com-arte');
+    });
+  }
+}
+iniciar().catch(() => { el.innerHTML = '<p class="erro">Não deu para carregar o perfil agora.</p>'; });
+</script>
+</body>
+</html>
