@@ -123,9 +123,10 @@ async function iniciar() {
   const eq = perfil.equipados ?? {};
   // Fundo: item animado da loja ou a imagem da pessoa.
   const f = document.createElement('div');
-  f.className = 'fundo-perfil' + (eq.fundo ? ' fundo-anim ' + eq.fundo : '');
-  if (!eq.fundo && perfil.fundo_url) f.style.background = `linear-gradient(rgba(5,10,12,.4), rgba(5,10,12,.94)), url("${encodeURI(perfil.fundo_url)}") center / cover`;
-  if (eq.fundo || perfil.fundo_url) document.body.prepend(f);
+  const img = eq.fundo_url || (!eq.fundo && perfil.fundo_url);
+  f.className = 'fundo-perfil' + (eq.fundo && !eq.fundo_url ? ' fundo-anim ' + eq.fundo : '');
+  if (img) f.style.background = `linear-gradient(rgba(5,10,12,.4), rgba(5,10,12,.94)), url("${encodeURI(img)}") center / cover`;
+  if (eq.fundo || img) document.body.prepend(f);
   const [pres, bib] = await Promise.all([
     rest(`presenca?usuario=eq.${perfil.id}&select=*`),
     rest(`biblioteca?usuario=eq.${perfil.id}&select=jogo_id,nome,plataforma,horas,sessoes,ultima&order=horas.desc`),
