@@ -80,7 +80,7 @@ async function capa(nome) {
 async function iniciar() {
   const apelido = (location.search.slice(1) || location.hash.slice(1)).toLowerCase().replace(/[^a-z0-9_]/g, '');
   if (!apelido) { el.innerHTML = '<p class="erro">Link incompleto: falta o apelido.</p>'; return; }
-  const [perfil] = await rest(`perfis?apelido=eq.${apelido}&select=id,apelido,nome`);
+  const [perfil] = await rest(`perfis?apelido=eq.${apelido}&select=id,apelido,nome,nivel,pontos,vitrine`);
   if (!perfil) { el.innerHTML = `<p class="erro">@${esc(apelido)} não existe ou não deixou o perfil público.</p>`; return; }
   document.title = `${perfil.nome} no Lobbie`;
   const [pres, bib] = await Promise.all([
@@ -103,7 +103,13 @@ async function iniciar() {
       <div><b>${bib.length}</b><span>jogos e programas</span></div>
       <div><b>${fmtH(total)}</b><span>no total</span></div>
       <div><b>${plats}</b><span>${plats === 1 ? 'plataforma' : 'plataformas'}</span></div>
+      <div><b style="color:#ffc773">${perfil.nivel ?? 1}</b><span>nível · ${perfil.pontos ?? 0} pontos</span></div>
     </section>
+    ${(perfil.vitrine ?? []).length ? `<section style="margin-bottom:26px"><h2>Vitrine</h2><div class="grade">${perfil.vitrine.map((v, i) => `
+        <div class="capa" id="v${i}" style="background-image:${fundo(v.nome)}" title="${esc(v.nome)}">
+          ${v.plataforma ? `<span class="plat">${esc(v.plataforma)}</span>` : ''}
+          <span class="nome">${esc(v.nome)}</span><span class="horas">${fmtH(Number(v.horas))}</span>
+        </div>`).join('')}</div></section>` : ''}
     <section><h2>Biblioteca</h2>
       ${bib.length ? `<div class="grade">${bib.map((j, i) => `
         <div class="capa${online && p.jogo === j.nome ? ' vivo' : ''}" id="c${i}" style="background-image:${fundo(j.nome)}" title="${esc(j.nome)}">
@@ -111,7 +117,10 @@ async function iniciar() {
           <span class="nome">${esc(j.nome)}</span><span class="horas">${fmtH(Number(j.horas))}</span>
         </div>`).join('')}</div>` : '<p class="vazio">Biblioteca vazia por enquanto.</p>'}
     </section>`;
-  // Capas de verdade para os 24 mais jogados, aos poucos.
+  // Capas de verdade: vitrine e os 24 mais jogados, aos poucos.
+  for (const [i, v] of (perfil.vitrine ?? []).entries()) {
+    capa(v.nome).then((url) => { if (!url) return; const c = document.getElementById(`v${i}`); c.style.backgroundImage = `url("${url}")`; c.classList.add('com-arte'); });
+  }
   for (const [i, j] of bib.slice(0, 24).entries()) {
     capa(j.nome).then((url) => {
       if (!url) return;
