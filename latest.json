@@ -1,11 +1,11 @@
 {
-  "version": "0.7.0",
-  "notes": "Perfil do seu jeito: fotos próprias e loja de pontos com molduras, fundos animados, temas e efeito no nome.",
-  "pub_date": "2026-11-29T01:42:22.152Z",
+  "version": "0.8.0",
+  "notes": "Aba Descobrir, página social de cada jogo, quero jogar, análises e 47 planos de fundo de verdade na loja.",
+  "pub_date": "2026-11-29T02:53:57.406Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTMDkzUnh3U2VlMnhHZjJQNzArVm1wcldZQUNBUmhVZ0luenhuc2FRalhMbTY4Vnl0a2E3amFKb2k2eENsYkxuVlh1TVdCem15eUd2Q0l2b1RlS3dDRFR4WHh6Z1pOaVFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTE2NTQwCWZpbGU6TG9iYmllXzAuNy4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjcuMApwZEFEWWJpdVhYWUIrMnpIWDVsOVovS0RWQkc3bVJNZ25XTlQzZGZmZXlRTnNSRjZ5UW1vNjhBdTdXdllvNTlYY0xlSlBJTDBwNU1DVWZrQ2hCaDFBdz09Cg==",
-      "url": "https://github.com/curupacu/lobbie-versoes/raw/main/Lobbie_0.7.0_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTMDkzUnh3U2VlMnhmNWpRU0J3MVI2R0Mxbk5jRnh4VTRHKzNmeGY1QWErbzVUczh5cEJYNTZNWnBEamE5aGJuRk8vYnlEeUh4ZENvdTdYZ0FNVWdjN0U2MVliWjRmQncwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTIwODM1CWZpbGU6TG9iYmllXzAuOC4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjguMApxSnZqQ01VTU5ZS1lqNmxLVVBCMW1yWWZSUWFNNy9QSU12SW55SWdQczBnREN2Y2k5WWpYNjk0NUVXbS90Q1VGaXVvVEswc0VCNm0yMTg0VjhxSXhEdz09Cg==",
+      "url": "https://github.com/curupacu/lobbie-versoes/raw/main/Lobbie_0.8.0_x64-setup.exe"
     }
   }
 }
