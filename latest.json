@@ -1,11 +1,11 @@
 {
-  "version": "0.8.0",
-  "notes": "Aba Descobrir, página social de cada jogo, quero jogar, análises e 47 planos de fundo de verdade na loja.",
-  "pub_date": "2026-11-29T02:53:57.406Z",
+  "version": "0.9.0",
+  "notes": "Molduras de avatar (14, várias animadas) e figurinhas animadas no chat (54).",
+  "pub_date": "2026-11-29T03:09:47.738Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTMDkzUnh3U2VlMnhmNWpRU0J3MVI2R0Mxbk5jRnh4VTRHKzNmeGY1QWErbzVUczh5cEJYNTZNWnBEamE5aGJuRk8vYnlEeUh4ZENvdTdYZ0FNVWdjN0U2MVliWjRmQncwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTIwODM1CWZpbGU6TG9iYmllXzAuOC4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjguMApxSnZqQ01VTU5ZS1lqNmxLVVBCMW1yWWZSUWFNNy9QSU12SW55SWdQczBnREN2Y2k5WWpYNjk0NUVXbS90Q1VGaXVvVEswc0VCNm0yMTg0VjhxSXhEdz09Cg==",
-      "url": "https://github.com/curupacu/lobbie-versoes/raw/main/Lobbie_0.8.0_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTMDkzUnh3U2VlMnlza0ZBalBzZW5JME5mQm91eUtKVFo0T3k2K3JneDZYMHM3dUJxMm0yeWY2RzF4VlBKZFJ3akVmK3Q4bEhyN1M3Zy9aUnNCMnF5bGhtN2Jua0dPOWdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTIxNzg2CWZpbGU6TG9iYmllXzAuOS4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjkuMApqaVgyUVMvWWtGYVliMGNyMzNaNXVvdXhMRGJEcGJPWXRaTFU5WGw0Wkc4QmNZV3QyU0lzSDNhdFdFdVg2OXAweTVmSk5sUkVDNU5HaVFqR2piZzlEQT09Cg==",
+      "url": "https://github.com/curupacu/lobbie-versoes/raw/main/Lobbie_0.9.0_x64-setup.exe"
     }
   }
 }
