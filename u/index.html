@@ -97,8 +97,9 @@ async function rest(caminho) {
 
 function avatarHtml(p) {
   const eq = p.equipados ?? {};
-  const dentro = p.avatar_url ? `<img src="${esc(p.avatar_url)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">` : esc(p.nome.charAt(0).toUpperCase());
-  const av = `<div class="avatar" style="background:${p.avatar_url ? '#0b1519' : fundo(p.nome)};overflow:hidden">${dentro}</div>`;
+  const foto = eq.avatar_url || p.avatar_url;
+  const dentro = foto ? `<img src="${esc(foto)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">` : esc(p.nome.charAt(0).toUpperCase());
+  const av = `<div class="avatar" style="background:${foto ? '#0b1519' : fundo(p.nome)};overflow:hidden">${dentro}</div>`;
   if (eq.moldura_url) return `<span style="position:relative;display:inline-grid;place-items:center">${av}<img src="${esc(eq.moldura_url)}" alt="" style="position:absolute;inset:-14%;width:128%;height:128%;pointer-events:none"></span>`;
   return eq.moldura ? `<span class="moldura ${esc(eq.moldura)}" style="display:inline-grid;padding:5px;border-radius:15px">${av}</span>` : av;
 }
